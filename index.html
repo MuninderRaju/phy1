@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Physics Paper-2 Mock Test - Part 1</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #eceff1; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #263238, #546e7a); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #cfd8dc; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #b0bec5; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #263238; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #eceff1; border-color: #263238; }
+        #submit-btn { width: 100%; padding: 15px; background: #263238; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #263238; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #263238; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Physics Paper-2: Part 1</h1>
+        <p>Measurements & Motion - Application Questions (Bilingual)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #263238; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Physics Part 1 Results</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. What is the SI unit of Luminous Intensity? | కాంతి తీవ్రతకు SI ప్రమాణం ఏమిటి?", options: ["Ampere | ఆంపియర్", "Candela | కాండెలా", "Mole | మోల్", "Kelvin | కెల్విన్"], correct: 1 },
+        { q: "2. A car travels 100 km in 2 hours. What is its average speed? | ఒక కారు 2 గంటలలో 100 కి.మీ ప్రయాణించింది. దాని సగటు వేగం ఎంత?", options: ["200 km/h", "50 km/h | 50 కి.మీ/గం", "25 km/h", "100 km/h"], correct: 1 },
+        { q: "3. Which of the following is a Vector quantity? | క్రింది వాటిలో సదిశ రాశి ఏది?", options: ["Distance | దూరం", "Speed | వేగం", "Displacement | స్థానభ్రంశం", "Mass | ద్రవ్యరాశి"], correct: 2 },
+        { q: "4. The rate of change of velocity is called: | వేగంలో మార్పు రేటును ఏమంటారు?", options: ["Speed", "Acceleration | త్వరణం", "Distance", "Momentum"], correct: 1 },
+        { q: "5. A body moving in a circular path with constant speed has: | స్థిర వేగంతో వృత్తాకార మార్గంలో తిరుగుతున్న వస్తువుకు ఏమి ఉంటుంది?", options: ["Constant velocity", "Zero acceleration", "Variable velocity | మారుతున్న వేగం (దిశ వల్ల)", "No displacement"], correct: 2 },
+        { q: "6. 1 Kilometer is equal to how many millimeters? | 1 కిలోమీటరు ఎన్ని మిల్లీమీటర్లకు సమానం?", options: ["1,000", "10,000", "1,00,000", "10,00,000 | 10 లక్షలు"], correct: 3 },
+        { q: "7. When a bus suddenly starts, passengers lean backwards due to: | బస్సు అకస్మాత్తుగా కదిలినప్పుడు ప్రయాణికులు వెనక్కి వంగడానికి కారణం:", options: ["Inertia of rest | నిశ్చల స్థితి జడత్వం", "Inertia of motion | గమన జడత్వం", "Momentum", "Friction"], correct: 0 },
+        { q: "8. The slope of a Distance-Time graph represents: | దూరం-కాలం గ్రాఫ్ యొక్క వాలు దేనిని సూచిస్తుంది?", options: ["Acceleration", "Speed | వేగం", "Force", "Work"], correct: 1 },
+        { q: "9. What is the value of 'g' (Acceleration due to gravity) on Earth? | భూమిపై గురుత్వ త్వరణం (g) విలువ ఎంత?", options: ["9.8 cm/s²", "9.8 m/s² | 9.8 మీ/సె²", "8.9 m/s²", "10 cm/s²"], correct: 1 },
+        { q: "10. An object moves 3m North and 4m East. What is the magnitude of its displacement? | ఒక వస్తువు 3మీ ఉత్తరానికి, 4మీ తూర్పుకి ప్రయాణించింది. దాని స్థానభ్రంశం ఎంత?", options: ["7m", "1m", "5m | 5మీ", "12m"], correct: 2 },
+        { q: "11. SI unit of Acceleration is: | త్వరణం యొక్క SI ప్రమాణం ఏది?", options: ["m/s", "m/s² | మీ/సె²", "km/h", "kg.m/s"], correct: 1 },
+        { q: "12. Which instrument is used to measure the distance traveled by a vehicle? | వాహనం ప్రయాణించిన దూరాన్ని కొలిచే పరికరం ఏది?", options: ["Speedometer", "Odometer | ఓడోమీటర్", "Altimeter", "Barometer"], correct: 1 },
+        { q: "13. A ball is thrown upwards. At its highest point, its velocity is: | ఒక బంతిని పైకి విసిరినప్పుడు, గరిష్ట ఎత్తు వద్ద దాని వేగం ఎంత?", options: ["Maximum", "9.8 m/s", "Zero | శూన్యం", "Initial velocity"], correct: 2 },
+        { q: "14. Parsec is the unit of: | పార్సెక్ అనేది దేనిని కొలిచే ప్రమాణం?", options: ["Time", "Astronomical distance | ఖగోళ దూరం", "Mass", "Light intensity"], correct: 1 },
+        { q: "15. The motion of a simple pendulum is an example of: | సరళ లోలకం యొక్క గమనం దేనికి ఉదాహరణ?", options: ["Linear motion", "Periodic motion | ఆవర్తన గమనం", "Circular motion", "Random motion"], correct: 1 },
+        { q: "16. Negative acceleration is also known as: | ఋణ త్వరణాన్ని ఏమని పిలుస్తారు?", options: ["Speed", "Retardation | మందగమనం", "Velocity", "Inertia"], correct: 1 },
+        { q: "17. If displacement is zero, work done is: | స్థానభ్రంశం శూన్యం అయితే, జరిగిన పని ఎంత?", options: ["Maximum", "Zero | శూన్యం", "Positive", "Negative"], correct: 1 },
+        { q: "18. Light year is a unit of: | కాంతి సంవత్సరం అనేది దేని ప్రమాణం?", options: ["Time", "Distance | దూరం", "Speed", "Energy"], correct: 1 },
+        { q: "19. The area under a Velocity-Time graph represents: | వేగం-కాలం గ్రాఫ్ కింద ఉన్న వైశాల్యం దేనిని సూచిస్తుంది?", options: ["Speed", "Acceleration", "Displacement | స్థానభ్రంశం", "Force"], correct: 2 },
+        { q: "20. Which of the following is a fundamental quantity? | క్రింది వాటిలో ప్రాథమిక రాశి ఏది?", options: ["Volume", "Area", "Length | పొడవు", "Speed"], correct: 2 },
+        { q: "21. A person walks around a circular track of radius R and returns to the starting point. The distance is: | ఒక వ్యక్తి R వ్యాసార్థం గల వృత్తాకార మార్గంలో తిరిగి ప్రారంభ బిందువుకు చేరాడు. దూరం ఎంత?", options: ["Zero", "2R", "πR", "2πR | 2πR"], correct: 3 },
+        { q: "22. In the above question (21), what is the displacement? | పై ప్రశ్న (21) లో స్థానభ్రంశం ఎంత?", options: ["Zero | శూన్యం", "2R", "2πR", "R"], correct: 0 },
+        { q: "23. 1 Horse Power (HP) is equal to how many Watts? | 1 హార్స్ పవర్ ఎన్ని వాట్లకు సమానం?", options: ["500 W", "746 W | 746 వాట్లు", "1000 W", "750 W"], correct: 1 },
+        { q: "24. Scalar quantities have: | అదిశ రాశులకు ఏమి ఉంటుంది?", options: ["Only magnitude | కేవలం పరిమాణం", "Only direction", "Both", "None"], correct: 0 },
+        { q: "25. Which law of motion defines Force? | ఏ గమన నియమం బలాన్ని నిర్వచిస్తుంది?", options: ["First Law | మొదటి నియమం", "Second Law | రెండవ నియమం", "Third Law", "Law of Gravitation"], correct: 0 },
+        { q: "26. Unit of frequency is: | పౌనఃపున్యం యొక్క ప్రమాణం ఏది?", options: ["Joule", "Watt", "Hertz | హెర్ట్జ్", "Newton"], correct: 2 },
+        { q: "27. Average velocity of a body is zero when: | వస్తువు సగటు వేగం ఎప్పుడు శూన్యం అవుతుంది?", options: ["Distance is zero", "Initial and Final points are same | తొలి, తుది బిందువులు ఒకటే అయినప్పుడు", "Time is zero", "Speed is zero"], correct: 1 },
+        { q: "28. 'Astrometrical Unit' (AU) is the distance between: | AU అనేది వేటి మధ్య దూరం?", options: ["Earth and Moon", "Earth and Sun | భూమి మరియు సూర్యుడు", "Sun and Moon", "Sun and Jupiter"], correct: 1 },
+        { q: "29. Speedometer of a vehicle measures: | వాహనంలోని స్పీడోమీటర్ దేనిని కొలుస్తుంది?", options: ["Average speed", "Instantaneous speed | తక్షణ వేగం", "Total distance", "Acceleration"], correct: 1 },
+        { q: "30. Formula for Newton's Second Law: | న్యూటన్ రెండవ గమన నియమం సూత్రం:", options: ["v = u + at", "F = ma | F = ma", "W = mg", "P = mv"], correct: 1 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30 / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
